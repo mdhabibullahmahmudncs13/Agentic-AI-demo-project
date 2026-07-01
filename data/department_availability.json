@@ -1,0 +1,22 @@
+{
+  "electrical": {
+    "available": false,
+    "next_available_in_minutes": 45
+  },
+  "plumbing": {
+    "available": true,
+    "next_available_in_minutes": 0
+  },
+  "it_network": {
+    "available": true,
+    "next_available_in_minutes": 0
+  },
+  "structural": {
+    "available": false,
+    "next_available_in_minutes": 120
+  },
+  "other": {
+    "available": true,
+    "next_available_in_minutes": 0
+  }
+}

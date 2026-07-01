@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFix — Submit a Complaint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ══════════════════════════════════════════════════════════════
+       DESIGN SYSTEM TOKENS
+       ══════════════════════════════════════════════════════════════ */
+    :root {
+      --canvas:        #0a0a0a;
+      --surface-soft:  #121212;
+      --surface-card:  #1a1a1a;
+      --surface-elev:  #242424;
+      --primary:       #faff69;
+      --primary-active:#e6eb52;
+      --primary-dis:   #3a3a1f;
+      --hairline:      #2a2a2a;
+      --hairline-strong:#3a3a3a;
+
+      --on-dark:       #ffffff;
+      --body:          #cccccc;
+      --body-strong:   #e6e6e6;
+      --muted:         #888888;
+      --muted-soft:    #5a5a5a;
+
+      --emerald:       #22c55e;
+      --rose:          #ef4444;
+      --blue:          #3b82f6;
+      --amber:         #f59e0b;
+      --violet:        #a855f7;
+
+      --font-sans:     'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono:     'JetBrains Mono', 'SF Mono', 'Fira Code', Consolas, monospace;
+
+      --radius-sm:     6px;
+      --radius-md:     8px;
+      --radius-lg:     12px;
+      --radius-pill:   9999px;
+
+      --space-xs:      8px;
+      --space-sm:      12px;
+      --space-md:      16px;
+      --space-lg:      24px;
+      --space-xl:      32px;
+      --space-xxl:     48px;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       RESET & BASE
+       ══════════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--canvas);
+      color: var(--body);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    a { color: var(--primary); text-decoration: none; transition: opacity 0.15s; }
+    a:hover { opacity: 0.8; }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--body-strong);
+      background: var(--surface-elev);
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    ::selection { background: var(--primary); color: #000; }
+
+    /* ══════════════════════════════════════════════════════════════
+       TOP NAV
+       ══════════════════════════════════════════════════════════════ */
+    .top-nav {
+      position: sticky; top: 0; z-index: 100;
+      height: 64px;
+      background: var(--canvas);
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--space-xl);
+    }
+
+    .top-nav-brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .top-nav-brand .marker {
+      width: 10px; height: 10px;
+      border-radius: 3px;
+      background: var(--primary);
+    }
+
+    .top-nav-brand h1 {
+      font-family: var(--font-sans);
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--on-dark);
+    }
+
+    .top-nav-brand h1 span { color: var(--primary); }
+
+    .top-nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-lg);
+      font-size: 0.875rem;
+      font-weight: 500;
+    }
+
+    .top-nav-links a {
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+
+    .top-nav-links a:hover { color: var(--on-dark); opacity: 1; }
+    .top-nav-links a.active { color: var(--on-dark); }
+
+    /* ══════════════════════════════════════════════════════════════
+       CONTAINER & CARD
+       ══════════════════════════════════════════════════════════════ */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: var(--space-xxl) var(--space-xl) var(--space-xxl);
+    }
+
+    .card {
+      background: var(--surface-card);
+      border-radius: var(--radius-lg);
+      padding: var(--space-xl);
+      border: 1px solid var(--hairline);
+    }
+
+    .card h2 {
+      font-family: var(--font-sans);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      color: var(--on-dark);
+      margin-bottom: 4px;
+    }
+
+    .card p.sub {
+      color: var(--muted);
+      font-size: 0.875rem;
+      margin-bottom: var(--space-lg);
+      line-height: 1.5;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       FORM
+       ══════════════════════════════════════════════════════════════ */
+    .form-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: var(--muted);
+      margin-bottom: var(--space-xs);
+    }
+
+    textarea {
+      width: 100%;
+      padding: var(--space-sm) var(--space-md);
+      border: 1px solid var(--hairline);
+      border-radius: var(--radius-md);
+      background: var(--surface-elev);
+      color: var(--body-strong);
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      resize: vertical;
+      min-height: 120px;
+      line-height: 1.55;
+      transition: border-color 0.15s;
+    }
+
+    textarea::placeholder { color: var(--muted-soft); }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(250, 255, 105, 0.08);
+    }
+
+    .char-count {
+      text-align: right;
+      font-size: 0.75rem;
+      color: var(--muted-soft);
+      margin-top: 6px;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       BUTTONS
+       ══════════════════════════════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: var(--radius-md);
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 600;
+      height: 40px;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      line-height: 1;
+      white-space: nowrap;
+    }
+
+    .btn:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #000;
+    }
+
+    .btn-primary:hover { background: var(--primary-active); }
+    .btn-primary:disabled {
+      background: var(--primary-dis);
+      color: var(--muted-soft);
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface-card);
+      color: var(--on-dark);
+      border: 1px solid var(--hairline);
+    }
+
+    .btn-secondary:hover { background: var(--surface-elev); border-color: var(--hairline-strong); }
+
+    .form-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: var(--space-lg);
+    }
+
+    .form-footer .powered {
+      font-size: 0.75rem;
+      color: var(--muted-soft);
+    }
+
+    .form-footer .powered strong { color: var(--muted); }
+
+    /* ══════════════════════════════════════════════════════════════
+       LOADING STATE
+       ══════════════════════════════════════════════════════════════ */
+    .loading-state {
+      text-align: center;
+      padding: var(--space-xxl) var(--space-xl);
+    }
+
+    .spinner {
+      width: 36px; height: 36px;
+      border: 3px solid var(--hairline);
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+      margin: 0 auto var(--space-lg);
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .loading-state p {
+      color: var(--muted);
+      font-size: 0.9375rem;
+    }
+
+    .loading-state p small {
+      display: block;
+      margin-top: var(--space-xs);
+      color: var(--muted-soft);
+      font-size: 0.8125rem;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       RESULT CARD
+       ══════════════════════════════════════════════════════════════ */
+    .result-tags {
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      margin: var(--space-lg) 0;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .tag-category       { background: rgba(59, 130, 246, 0.15); color: #93c5fd; }
+    .tag-critical       { background: rgba(239, 68, 68, 0.18); color: #fca5a5; }
+    .tag-high           { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .tag-medium         { background: rgba(250, 204, 21, 0.14); color: #fde68a; }
+    .tag-low            { background: rgba(34, 197, 94, 0.14); color: #86efac; }
+    .tag-routed         { background: rgba(59, 130, 246, 0.15); color: #93c5fd; }
+    .tag-escalated      { background: rgba(239, 68, 68, 0.15); color: #fca5a5; }
+    .tag-auto_resolved  { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+    .tag-flagged_for_review { background: rgba(245, 158, 11, 0.15); color: #fcd34d; }
+    .tag-clarification  { background: rgba(168, 85, 247, 0.18); color: #d8b4fe; }
+    .tag-done           { background: rgba(34, 197, 94, 0.15); color: #86efac; }
+    .tag-pending        { background: rgba(168, 85, 247, 0.15); color: #d8b4fe; }
+
+    .explanation {
+      background: var(--surface-elev);
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      margin: var(--space-lg) 0;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      border-left: 3px solid var(--blue);
+      color: var(--body);
+    }
+
+    .explanation strong { color: var(--body-strong); }
+
+    .result-meta {
+      font-size: 0.8125rem;
+      color: var(--muted-soft);
+      margin-top: var(--space-sm);
+    }
+
+    .result-meta code {
+      font-size: 0.75rem;
+    }
+
+    .result-actions {
+      margin-top: var(--space-lg);
+      display: flex;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    /* ══════════════════════════════════════════════════════════════
+       ERROR STATE
+       ══════════════════════════════════════════════════════════════ */
+    .error-box {
+      background: rgba(239, 68, 68, 0.08);
+      color: #fca5a5;
+      border-radius: var(--radius-md);
+      padding: var(--space-md);
+      margin: var(--space-sm) 0;
+      font-size: 0.875rem;
+      border-left: 3px solid var(--rose);
+      line-height: 1.5;
+    }
+
+    .hidden { display: none; }
+
+    /* ══════════════════════════════════════════════════════════════
+       FOOTER
+       ══════════════════════════════════════════════════════════════ */
+    .footer {
+      text-align: center;
+      padding: var(--space-xl) var(--space-md);
+      font-size: 0.75rem;
+      color: var(--muted-soft);
+      border-top: 1px solid var(--hairline);
+      margin-top: var(--space-xxl);
+    }
+
+    .footer a { color: var(--muted); }
+    .footer a:hover { color: var(--body); }
+
+    /* ══════════════════════════════════════════════════════════════
+       RESPONSIVE
+       ══════════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+      .top-nav { padding: 0 var(--space-md); height: 56px; }
+      .top-nav-links { gap: var(--space-md); }
+      .top-nav-links a { font-size: 0.8125rem; }
+      .container { padding: var(--space-lg) var(--space-md); }
+      .card { padding: var(--space-lg); }
+      .card h2 { font-size: 1.1rem; }
+      .form-footer { flex-direction: column; gap: var(--space-sm); align-items: stretch; }
+      .form-footer .btn { justify-content: center; }
+      .result-actions { flex-direction: column; }
+      .result-actions .btn { justify-content: center; }
+    }
+
+    @media (max-width: 480px) {
+      .top-nav-brand h1 { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ TOP NAV ═════════════════════════════════════════════════════ -->
+<nav class="top-nav">
+  <div class="top-nav-brand">
+    <div class="marker"></div>
+    <h1><span>CampusFix</span></h1>
+  </div>
+  <div class="top-nav-links">
+    <a href="/">Dashboard</a>
+    <a href="/submit" class="active">Submit</a>
+    <a href="/docs" target="_blank">API</a>
+  </div>
+</nav>
+
+<!-- ═══ CONTENT ═════════════════════════════════════════════════════ -->
+<div class="container">
+
+  <!-- ── Form ──────────────────────────────────────────────────── -->
+  <div class="card" id="formCard">
+    <h2>📋 Submit a complaint</h2>
+    <p class="sub">Describe the issue in your own words. The AI agent will classify and route it automatically.</p>
+
+    <label class="form-label" for="complaintText">What's the problem?</label>
+    <textarea id="complaintText"
+      placeholder="e.g. The power outlet in my dorm room is sparking whenever I plug in my laptop charger. I'm worried it might start a fire."
+      maxlength="2000"></textarea>
+    <div class="char-count"><span id="charCount">0</span> / 2000</div>
+
+    <div class="form-footer">
+      <span class="powered">Powered by <strong>OpenRouter</strong></span>
+      <button class="btn btn-primary" id="submitBtn" onclick="submitComplaint()">
+        ✦ Submit complaint
+      </button>
+    </div>
+  </div>
+
+  <!-- ── Loading ───────────────────────────────────────────────── -->
+  <div class="card hidden" id="loadingCard">
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Analysing your complaint...</p>
+      <p><small>The AI agent is categorising, prioritising, and routing your issue. This takes 10–30 seconds.</small></p>
+    </div>
+  </div>
+
+  <!-- ── Result ────────────────────────────────────────────────── -->
+  <div class="card hidden" id="resultCard">
+    <h2>✅ Complaint triaged</h2>
+    <p class="sub">Here's how the agent classified your issue.</p>
+
+    <div class="result-tags" id="resultTags"></div>
+    <div class="explanation" id="resultExplanation"></div>
+
+    <div class="result-meta">
+      Complaint ID: <code id="resultId"></code>
+    </div>
+
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="submitAnother()">✦ Submit another</button>
+      <a href="/" class="btn btn-secondary" style="text-decoration:none;">→ View dashboard</a>
+    </div>
+  </div>
+
+  <!-- ── Error ─────────────────────────────────────────────────── -->
+  <div class="card hidden" id="errorCard">
+    <div class="error-box" id="errorMessage"></div>
+    <div class="result-actions">
+      <button class="btn btn-primary" onclick="retry()">↻ Try again</button>
+      <button class="btn btn-secondary" onclick="submitAnother()">← Start over</button>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  CampusFix · <a href="/">Dashboard</a> · <a href="/submit">Submit</a> · <a href="/docs" target="_blank">API</a>
+</div>
+
+<!-- ═══ JAVASCRIPT ═══════════════════════════════════════════════════ -->
+<script>
+(function () {
+  'use strict';
+
+  const API = '/complaints';
+  const $ = (sel) => document.querySelector(sel);
+
+  const formCard = $('#formCard');
+  const loadingCard = $('#loadingCard');
+  const resultCard = $('#resultCard');
+  const errorCard = $('#errorCard');
+  const textarea = $('#complaintText');
+  const charCount = $('#charCount');
+  const submitBtn = $('#submitBtn');
+  const resultTags = $('#resultTags');
+  const resultExplanation = $('#resultExplanation');
+  const resultId = $('#resultId');
+  const errorMessage = $('#errorMessage');
+
+  let lastText = '';
+
+  // ── Char count ────────────────────────────────────────────────
+
+  textarea.addEventListener('input', () => {
+    charCount.textContent = textarea.value.length;
+  });
+
+  // ── Submit ─────────────────────────────────────────────────────
+
+  window.submitComplaint = async function () {
+    const text = textarea.value.trim();
+    if (!text) {
+      textarea.focus();
+      textarea.style.borderColor = 'var(--rose)';
+      setTimeout(() => textarea.style.borderColor = '', 2000);
+      return;
+    }
+
+    lastText = text;
+    submitBtn.disabled = true;
+    submitBtn.textContent = '⏳ Sending...';
+
+    formCard.classList.add('hidden');
+    loadingCard.classList.remove('hidden');
+    resultCard.classList.add('hidden');
+    errorCard.classList.add('hidden');
+
+    try {
+      const resp = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text }),
+      });
+
+      if (!resp.ok) {
+        const errBody = await resp.text().catch(() => 'Unknown error');
+        throw new Error(`HTTP ${resp.status}: ${errBody.slice(0, 300)}`);
+      }
+
+      const data = await resp.json();
+
+      loadingCard.classList.add('hidden');
+      resultCard.classList.remove('hidden');
+
+      const cat = data.category || '—';
+      const urg = data.urgency || '—';
+      const act = data.action_taken || '—';
+      const status = data.status || '—';
+
+      const isClarification = (act || '').startsWith('needs_clarification');
+      let tagsHtml = '';
+
+      if (isClarification) {
+        tagsHtml += '<span class="tag tag-clarification">💬 Needs clarification</span>';
+        tagsHtml += `<span class="tag tag-pending">Pending</span>`;
+        const question = act.replace(/^needs_clarification:\s*/, '') || '';
+        resultExplanation.innerHTML =
+          `<strong>The agent needs more information:</strong><br>${escapeHtml(question)}`;
+      } else {
+        tagsHtml += `<span class="tag tag-category">📂 ${escapeHtml(cat)}</span>`;
+        tagsHtml += `<span class="tag tag-${urg.toLowerCase()}">⚠ ${escapeHtml(urg)}</span>`;
+        tagsHtml += `<span class="tag tag-${act.toLowerCase().replace(/\s+/g, '_')}">➡ ${escapeHtml(act.replace(/_/g, ' '))}</span>`;
+        tagsHtml += `<span class="tag tag-${status.toLowerCase()}">${escapeHtml(status)}</span>`;
+        resultExplanation.innerHTML =
+          `<strong>Agent's reasoning:</strong><br>${escapeHtml(data.explanation || 'No explanation provided.')}`;
+      }
+
+      resultTags.innerHTML = tagsHtml;
+      resultId.textContent = data.id || '—';
+
+    } catch (err) {
+      loadingCard.classList.add('hidden');
+      errorCard.classList.remove('hidden');
+      errorMessage.textContent = `❌ ${err.message}`;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = '✦ Submit complaint';
+    }
+  };
+
+  // ── Helpers ────────────────────────────────────────────────────
+
+  window.submitAnother = function () {
+    textarea.value = '';
+    charCount.textContent = '0';
+    formCard.classList.remove('hidden');
+    loadingCard.classList.add('hidden');
+    resultCard.classList.add('hidden');
+    errorCard.classList.add('hidden');
+    textarea.focus();
+  };
+
+  window.retry = function () {
+    textarea.value = lastText;
+    charCount.textContent = lastText.length;
+    formCard.classList.remove('hidden');
+    loadingCard.classList.add('hidden');
+    resultCard.classList.add('hidden');
+    errorCard.classList.add('hidden');
+    submitComplaint();
+  };
+
+  // ── Enter to submit (shift+enter for newlines) ─────────────────
+
+  textarea.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      submitComplaint();
+    }
+  });
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+})();
+</script>
+</body>
+</html>

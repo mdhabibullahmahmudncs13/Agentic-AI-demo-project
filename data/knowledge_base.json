@@ -1,0 +1,42 @@
+[
+  {
+    "topic": "Wi-Fi router reset",
+    "keywords": ["wifi", "router", "internet", "network", "connect", "reset"],
+    "answer": "Unplug the router power cable, wait 30 seconds, and plug it back in. Wait 2 minutes for it to fully boot, then try reconnecting. If the issue persists, submit an IT ticket and a technician will be dispatched."
+  },
+  {
+    "topic": "AC blowing warm air",
+    "keywords": ["ac", "air conditioning", "warm air", "cooling", "temperature"],
+    "answer": "First, check that the thermostat is set to 'Cool' mode and the temperature is at least 5°F below the room temperature. If it's still blowing warm, turn the unit off for 30 minutes to let the compressor reset, then try again. If it still fails, submit a maintenance request to the facilities team."
+  },
+  {
+    "topic": "Squeaky door",
+    "keywords": ["squeaky", "door", "noise", "hinge", "squeak"],
+    "answer": "Apply WD-40 or a silicone-based lubricant to the door hinges. Open and close the door several times to work it in. If the squeak persists, submit a maintenance request and a carpenter will be scheduled."
+  },
+  {
+    "topic": "Forgot dorm room key",
+    "keywords": ["key", "locked out", "dorm", "room key", "forgot"],
+    "answer": "Visit the front desk of your residence hall with your student ID. They have a master key and can let you in. A replacement fee of $10 applies if you need a new key issued."
+  },
+  {
+    "topic": "Trash collection schedule",
+    "keywords": ["trash", "garbage", "pickup", "waste", "recycling"],
+    "answer": "Trash is collected every Monday and Thursday. Place your bags in the designated bin outside the building by 7 AM. Recycling is collected on Thursdays only. If a pickup was missed, call the facilities office at ext. 4500."
+  },
+  {
+    "topic": "Parking permit renewal",
+    "keywords": ["parking", "permit", "renewal", "car", "vehicle"],
+    "answer": "Parking permits are renewed online through the campus portal under 'Parking Services'. The renewal window opens 30 days before your current permit expires. Late renewals incur a $25 fee."
+  },
+  {
+    "topic": "Bathroom clogged drain",
+    "keywords": ["clogged", "drain", "sink", "toilet", "bathroom", "plumbing"],
+    "answer": "Try plunging the drain first. If that doesn't work, submit a plumbing maintenance request. Do not use chemical drain cleaners — they damage the old pipes in many campus buildings."
+  },
+  {
+    "topic": "Broken desk lamp",
+    "keywords": ["lamp", "desk lamp", "broken", "light", "furniture"],
+    "answer": "Check if the bulb needs replacing first (standard E26 bulbs are available at the campus store). If the fixture itself is broken, submit a maintenance request with photos. Non-electrical furniture issues are typically fixed within 48 hours."
+  }
+]
