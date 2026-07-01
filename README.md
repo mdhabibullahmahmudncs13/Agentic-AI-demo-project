@@ -52,7 +52,7 @@ campusfix/
 ### 1. Clone and enter the project
 
 ```bash
-git clone <repo-url> campusfix
+git clone https://github.com/mdhabibullahmahmudncs13/Agentic-AI-demo-project.git campusfix
 cd campusfix
 ```
 
